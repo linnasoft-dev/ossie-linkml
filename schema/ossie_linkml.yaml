@@ -1,0 +1,1192 @@
+name: ossie-linkml
+description: 'A LinkML metamodel for the Apache Ossie core metadata specification
+
+  (https://github.com/apache/ossie/blob/main/core-spec/spec.md): a
+
+  vendor-neutral format for describing semantic models (datasets,
+
+  relationships, fields and metrics) for BI and AI tools.'
+title: ossie-linkml
+see_also:
+- https://linnasoft-dev.github.io/ossie-linkml
+- https://github.com/apache/ossie/blob/main/core-spec/spec.md
+id: https://w3id.org/linnasoft-dev/ossie-linkml
+imports:
+- linkml:types
+license: Apache-2.0
+prefixes:
+  ossie_linkml:
+    prefix_prefix: ossie_linkml
+    prefix_reference: https://w3id.org/linnasoft-dev/ossie-linkml/
+  linkml:
+    prefix_prefix: linkml
+    prefix_reference: https://w3id.org/linkml/
+default_prefix: ossie_linkml
+default_range: string
+types:
+  string:
+    name: string
+    definition_uri: https://w3id.org/linkml/String
+    description: A character string
+    notes:
+    - In RDF serializations, a slot with range of string is treated as a literal or
+      type xsd:string. If you are authoring schemas in LinkML YAML, the type is referenced
+      with the lower case "string".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Text
+    base: str
+    uri: xsd:string
+  integer:
+    name: integer
+    definition_uri: https://w3id.org/linkml/Integer
+    description: An integer
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "integer".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Integer
+    base: int
+    uri: xsd:integer
+  boolean:
+    name: boolean
+    definition_uri: https://w3id.org/linkml/Boolean
+    description: A binary (true or false) value
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "boolean".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Boolean
+    base: Bool
+    uri: xsd:boolean
+    repr: bool
+  float:
+    name: float
+    definition_uri: https://w3id.org/linkml/Float
+    description: A real number that conforms to the xsd:float specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "float".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Float
+    base: float
+    uri: xsd:float
+  double:
+    name: double
+    definition_uri: https://w3id.org/linkml/Double
+    description: A real number that conforms to the xsd:double specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "double".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    close_mappings:
+    - schema:Float
+    base: float
+    uri: xsd:double
+  decimal:
+    name: decimal
+    definition_uri: https://w3id.org/linkml/Decimal
+    description: A real number with arbitrary precision that conforms to the xsd:decimal
+      specification
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "decimal".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    broad_mappings:
+    - schema:Number
+    base: Decimal
+    uri: xsd:decimal
+  time:
+    name: time
+    definition_uri: https://w3id.org/linkml/Time
+    description: A time object represents a (local) time of day, independent of any
+      particular day
+    notes:
+    - URI is dateTime because OWL reasoners do not work with straight date or time
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "time".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Time
+    base: XSDTime
+    uri: xsd:time
+    repr: str
+  date:
+    name: date
+    definition_uri: https://w3id.org/linkml/Date
+    description: a date (year, month and day) in an idealized calendar
+    notes:
+    - URI is dateTime because OWL reasoners don't work with straight date or time
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "date".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:Date
+    base: XSDDate
+    uri: xsd:date
+    repr: str
+  datetime:
+    name: datetime
+    definition_uri: https://w3id.org/linkml/Datetime
+    description: The combination of a date and time
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "datetime".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    exact_mappings:
+    - schema:DateTime
+    base: XSDDateTime
+    uri: xsd:dateTime
+    repr: str
+  date_or_datetime:
+    name: date_or_datetime
+    definition_uri: https://w3id.org/linkml/DateOrDatetime
+    description: Either a date or a datetime
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "date_or_datetime".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: linkml:DateOrDatetime
+    repr: str
+  uriorcurie:
+    name: uriorcurie
+    definition_uri: https://w3id.org/linkml/Uriorcurie
+    description: a URI or a CURIE
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "uriorcurie".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: URIorCURIE
+    uri: xsd:anyURI
+    repr: str
+  curie:
+    name: curie
+    definition_uri: https://w3id.org/linkml/Curie
+    conforms_to: https://www.w3.org/TR/curie/
+    description: a compact URI
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "curie".
+    comments:
+    - in RDF serializations this MUST be expanded to a URI
+    - in non-RDF serializations MAY be serialized as the compact representation
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: Curie
+    uri: xsd:string
+    repr: str
+  uri:
+    name: uri
+    definition_uri: https://w3id.org/linkml/Uri
+    conforms_to: https://www.ietf.org/rfc/rfc3987.txt
+    description: a complete URI
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "uri".
+    comments:
+    - in RDF serializations a slot with range of uri is treated as a literal or type
+      xsd:anyURI unless it is an identifier or a reference to an identifier, in which
+      case it is translated directly to a node
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    close_mappings:
+    - schema:URL
+    base: URI
+    uri: xsd:anyURI
+    repr: str
+  ncname:
+    name: ncname
+    definition_uri: https://w3id.org/linkml/Ncname
+    description: Prefix part of CURIE
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "ncname".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: NCName
+    uri: xsd:string
+    repr: str
+  objectidentifier:
+    name: objectidentifier
+    definition_uri: https://w3id.org/linkml/Objectidentifier
+    description: A URI or CURIE that represents an object in the model.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "objectidentifier".
+    comments:
+    - Used for inheritance and type checking
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: ElementIdentifier
+    uri: shex:iri
+    repr: str
+  nodeidentifier:
+    name: nodeidentifier
+    definition_uri: https://w3id.org/linkml/Nodeidentifier
+    description: A URI, CURIE or BNODE that represents a node in a model.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "nodeidentifier".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: NodeIdentifier
+    uri: shex:nonLiteral
+    repr: str
+  jsonpointer:
+    name: jsonpointer
+    definition_uri: https://w3id.org/linkml/Jsonpointer
+    conforms_to: https://datatracker.ietf.org/doc/html/rfc6901
+    description: A string encoding a JSON Pointer. The value of the string MUST conform
+      to JSON Point syntax and SHOULD dereference to a valid object within the current
+      instance document when encoded in tree form.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "jsonpointer".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+  jsonpath:
+    name: jsonpath
+    definition_uri: https://w3id.org/linkml/Jsonpath
+    conforms_to: https://www.ietf.org/archive/id/draft-goessner-dispatch-jsonpath-00.html
+    description: A string encoding a JSON Path. The value of the string MUST conform
+      to JSON Point syntax and SHOULD dereference to zero or more valid objects within
+      the current instance document when encoded in tree form.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "jsonpath".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+  sparqlpath:
+    name: sparqlpath
+    definition_uri: https://w3id.org/linkml/Sparqlpath
+    conforms_to: https://www.w3.org/TR/sparql11-query/#propertypaths
+    description: A string encoding a SPARQL Property Path. The value of the string
+      MUST conform to SPARQL syntax and SHOULD dereference to zero or more valid objects
+      within the current instance document when encoded as RDF.
+    notes:
+    - If you are authoring schemas in LinkML YAML, the type is referenced with the
+      lower case "sparqlpath".
+    from_schema: https://w3id.org/linkml/types
+    imported_from: linkml:types
+    base: str
+    uri: xsd:string
+    repr: str
+enums:
+  Dialect:
+    name: Dialect
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/Dialect
+    description: A SQL or expression-language dialect supported for expressions and
+      metrics.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    permissible_values:
+      ANSI_SQL:
+        text: ANSI_SQL
+        description: Standard ANSI SQL
+      SNOWFLAKE:
+        text: SNOWFLAKE
+        description: Snowflake SQL dialect
+      MDX:
+        text: MDX
+        description: Multidimensional Expressions
+      TABLEAU:
+        text: TABLEAU
+        description: Tableau calculation language
+      DATABRICKS:
+        text: DATABRICKS
+        description: Databricks SQL dialect
+      MAQL:
+        text: MAQL
+        description: GoodData's Multi-Attribute Query Language
+      BIGQUERY:
+        text: BIGQUERY
+        description: Google BigQuery SQL dialect
+  OssieDataType:
+    name: OssieDataType
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/OssieDataType
+    description: The logical data types recognized by the Ossie spec for fields and
+      metrics.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    permissible_values:
+      String:
+        text: String
+        description: A character string
+      Integer:
+        text: Integer
+        description: A whole number
+      Decimal:
+        text: Decimal
+        description: A fixed-point decimal number
+      Float:
+        text: Float
+        description: A floating-point number
+      Boolean:
+        text: Boolean
+        description: A true/false value
+      Date:
+        text: Date
+        description: A calendar date, without a time component
+      Time:
+        text: Time
+        description: A time of day, without a date component
+      DateTime:
+        text: DateTime
+        description: A combined date and time, without timezone information
+      DateTimeTz:
+        text: DateTimeTz
+        description: A combined date and time, with timezone information
+      Opaque:
+        text: Opaque
+        description: An unknown or vendor-specific type
+slots:
+  semanticModel__name:
+    name: semanticModel__name
+    description: Unique identifier for the semantic model
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:name
+    identifier: true
+    alias: name
+    owner: SemanticModel
+    domain_of:
+    - SemanticModel
+    range: string
+    required: true
+  semanticModel__description:
+    name: semanticModel__description
+    description: Human-readable description of the semantic model
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:description
+    alias: description
+    owner: SemanticModel
+    domain_of:
+    - SemanticModel
+    range: string
+  semanticModel__datasets:
+    name: semanticModel__datasets
+    description: Collection of logical datasets that make up this semantic model
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:datasets
+    alias: datasets
+    owner: SemanticModel
+    domain_of:
+    - SemanticModel
+    range: Dataset
+    required: true
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  semanticModel__relationships:
+    name: semanticModel__relationships
+    description: Defines how the logical datasets in this semantic model are connected
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:relationships
+    alias: relationships
+    owner: SemanticModel
+    domain_of:
+    - SemanticModel
+    range: Relationship
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  semanticModel__metrics:
+    name: semanticModel__metrics
+    description: Quantifiable measures defined as aggregate expressions over one or
+      more datasets
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:metrics
+    alias: metrics
+    owner: SemanticModel
+    domain_of:
+    - SemanticModel
+    range: Metric
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  dataset__name:
+    name: dataset__name
+    description: Unique identifier for the dataset within the semantic model
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:name
+    identifier: true
+    alias: name
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    required: true
+  dataset__source:
+    name: dataset__source
+    description: Reference to the underlying physical table, view, or query
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:source
+    alias: source
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    required: true
+  dataset__primary_key:
+    name: dataset__primary_key
+    description: Primary key columns that uniquely identify rows in this dataset
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:primary_key
+    list_elements_ordered: true
+    alias: primary_key
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+    multivalued: true
+  dataset__unique_keys:
+    name: dataset__unique_keys
+    description: Additional composite unique key definitions for this dataset
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:unique_keys
+    alias: unique_keys
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: UniqueKeyDefinition
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  dataset__description:
+    name: dataset__description
+    description: Human-readable description of the dataset
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:description
+    alias: description
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: string
+  dataset__fields:
+    name: dataset__fields
+    description: Row-level attributes of this dataset, usable for grouping, filtering,
+      or metric expressions
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:fields
+    alias: fields
+    owner: Dataset
+    domain_of:
+    - Dataset
+    range: Field
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  uniqueKeyDefinition__columns:
+    name: uniqueKeyDefinition__columns
+    description: Ordered column names that make up this unique key
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:columns
+    list_elements_ordered: true
+    alias: columns
+    owner: UniqueKeyDefinition
+    domain_of:
+    - UniqueKeyDefinition
+    range: string
+    required: true
+    multivalued: true
+  relationship__name:
+    name: relationship__name
+    description: Unique identifier for the relationship
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:name
+    identifier: true
+    alias: name
+    owner: Relationship
+    domain_of:
+    - Relationship
+    range: string
+    required: true
+  relationship__from_dataset:
+    name: relationship__from_dataset
+    description: The logical dataset on the many side of the relationship. Corresponds
+      to the "from" field in the Ossie spec; renamed here because "from" is a reserved
+      word in generated Python.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:from_dataset
+    alias: from_dataset
+    owner: Relationship
+    domain_of:
+    - Relationship
+    range: Dataset
+    required: true
+  relationship__to_dataset:
+    name: relationship__to_dataset
+    description: The logical dataset on the one side of the relationship. Corresponds
+      to the "to" field in the Ossie spec.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:to_dataset
+    alias: to_dataset
+    owner: Relationship
+    domain_of:
+    - Relationship
+    range: Dataset
+    required: true
+  relationship__from_columns:
+    name: relationship__from_columns
+    description: Column names in the "from" dataset, in the same order as to_columns
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:from_columns
+    list_elements_ordered: true
+    alias: from_columns
+    owner: Relationship
+    domain_of:
+    - Relationship
+    range: string
+    required: true
+    multivalued: true
+  relationship__to_columns:
+    name: relationship__to_columns
+    description: Column names in the "to" dataset, in the same order as from_columns
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:to_columns
+    list_elements_ordered: true
+    alias: to_columns
+    owner: Relationship
+    domain_of:
+    - Relationship
+    range: string
+    required: true
+    multivalued: true
+  field__name:
+    name: field__name
+    description: Unique identifier for the field within its dataset
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:name
+    alias: name
+    owner: Field
+    domain_of:
+    - Field
+    range: string
+    required: true
+  field__expression:
+    name: field__expression
+    description: Expression definition, with one scalar expression per supported dialect
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:expression
+    alias: expression
+    owner: Field
+    domain_of:
+    - Field
+    range: Expression
+    required: true
+    inlined: true
+    inlined_as_list: true
+  field__dimension:
+    name: field__dimension
+    description: Dimension metadata for this field, such as its time-role marking
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:dimension
+    alias: dimension
+    owner: Field
+    domain_of:
+    - Field
+    range: Dimension
+    inlined: true
+    inlined_as_list: true
+  field__label:
+    name: field__label
+    description: Label for categorization or display purposes
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:label
+    alias: label
+    owner: Field
+    domain_of:
+    - Field
+    range: string
+  field__description:
+    name: field__description
+    description: Human-readable description of the field
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:description
+    alias: description
+    owner: Field
+    domain_of:
+    - Field
+    range: string
+  field__datatype:
+    name: field__datatype
+    description: Logical data type of this field
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:datatype
+    alias: datatype
+    owner: Field
+    domain_of:
+    - Field
+    range: OssieDataType
+  dimension__is_time:
+    name: dimension__is_time
+    description: Marks this field as having a temporal role for time-series analysis
+      or temporal filtering. Per the Ossie spec, this defaults to true when the field's
+      datatype is one of Date, Time, DateTime, or DateTimeTz, and false otherwise.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:is_time
+    alias: is_time
+    owner: Dimension
+    domain_of:
+    - Dimension
+    range: boolean
+  metric__name:
+    name: metric__name
+    description: Unique identifier for the metric
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:name
+    identifier: true
+    alias: name
+    owner: Metric
+    domain_of:
+    - Metric
+    range: string
+    required: true
+  metric__expression:
+    name: metric__expression
+    description: Expression definition, with one aggregate expression per supported
+      dialect
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:expression
+    alias: expression
+    owner: Metric
+    domain_of:
+    - Metric
+    range: Expression
+    required: true
+    inlined: true
+    inlined_as_list: true
+  metric__description:
+    name: metric__description
+    description: Human-readable description of what the metric measures
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:description
+    alias: description
+    owner: Metric
+    domain_of:
+    - Metric
+    range: string
+  metric__datatype:
+    name: metric__datatype
+    description: Logical data type of this metric
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:datatype
+    alias: datatype
+    owner: Metric
+    domain_of:
+    - Metric
+    range: OssieDataType
+  expression__dialects:
+    name: expression__dialects
+    description: The dialect-specific renderings of this expression
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:dialects
+    alias: dialects
+    owner: Expression
+    domain_of:
+    - Expression
+    range: DialectExpression
+    required: true
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  dialectExpression__dialect:
+    name: dialectExpression__dialect
+    description: The SQL/expression dialect this rendering is written for
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:dialect
+    alias: dialect
+    owner: DialectExpression
+    domain_of:
+    - DialectExpression
+    range: Dialect
+    required: true
+  dialectExpression__expression:
+    name: dialectExpression__expression
+    description: The scalar or aggregate expression text, in the syntax of the given
+      dialect
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:expression
+    alias: expression
+    owner: DialectExpression
+    domain_of:
+    - DialectExpression
+    range: string
+    required: true
+  aiContext__instructions:
+    name: aiContext__instructions
+    description: Free-text guidance for AI tools consuming this element
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:instructions
+    alias: instructions
+    owner: AiContext
+    domain_of:
+    - AiContext
+    range: string
+  aiContext__synonyms:
+    name: aiContext__synonyms
+    description: Alternative names or phrasings an AI tool might encounter for this
+      element
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:synonyms
+    alias: synonyms
+    owner: AiContext
+    domain_of:
+    - AiContext
+    range: string
+    multivalued: true
+  aiContext__examples:
+    name: aiContext__examples
+    description: Example natural-language questions relevant to this element
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:examples
+    alias: examples
+    owner: AiContext
+    domain_of:
+    - AiContext
+    range: string
+    multivalued: true
+  customExtension__vendor_name:
+    name: customExtension__vendor_name
+    description: Free-form string identifying the vendor or platform this extension
+      is for
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:vendor_name
+    alias: vendor_name
+    owner: CustomExtension
+    domain_of:
+    - CustomExtension
+    range: string
+    required: true
+  customExtension__data:
+    name: customExtension__data
+    description: JSON string containing the vendor-specific data
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:data
+    alias: data
+    owner: CustomExtension
+    domain_of:
+    - CustomExtension
+    range: string
+    required: true
+  hasAiContext__ai_context:
+    name: hasAiContext__ai_context
+    description: Additional context for AI tools
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:ai_context
+    alias: ai_context
+    owner: HasAiContext
+    domain_of:
+    - HasAiContext
+    range: AiContext
+    inlined: true
+    inlined_as_list: true
+  hasCustomExtensions__custom_extensions:
+    name: hasCustomExtensions__custom_extensions
+    description: Vendor-specific attributes attached to this element
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slot_uri: ossie_linkml:custom_extensions
+    alias: custom_extensions
+    owner: HasCustomExtensions
+    domain_of:
+    - HasCustomExtensions
+    range: CustomExtension
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+classes:
+  SemanticModel:
+    name: SemanticModel
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/SemanticModel
+    description: 'The top-level container for a semantic model: a named collection
+      of datasets, the relationships between them, and the metrics defined over them.'
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    mixins:
+    - HasAiContext
+    - HasCustomExtensions
+    slots:
+    - semanticModel__name
+    - semanticModel__description
+    - semanticModel__datasets
+    - semanticModel__relationships
+    - semanticModel__metrics
+    - hasAiContext__ai_context
+    - hasCustomExtensions__custom_extensions
+    attributes:
+      name:
+        name: name
+        description: Unique identifier for the semantic model
+        identifier: true
+      description:
+        name: description
+        description: Human-readable description of the semantic model
+      datasets:
+        name: datasets
+        description: Collection of logical datasets that make up this semantic model
+        range: Dataset
+        required: true
+        multivalued: true
+        inlined_as_list: true
+      relationships:
+        name: relationships
+        description: Defines how the logical datasets in this semantic model are connected
+        range: Relationship
+        multivalued: true
+        inlined_as_list: true
+      metrics:
+        name: metrics
+        description: Quantifiable measures defined as aggregate expressions over one
+          or more datasets
+        range: Metric
+        multivalued: true
+        inlined_as_list: true
+    class_uri: ossie_linkml:SemanticModel
+    tree_root: true
+  Dataset:
+    name: Dataset
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/Dataset
+    description: A logical entity (fact or dimension table) backed by a physical table,
+      view, or query.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    mixins:
+    - HasAiContext
+    - HasCustomExtensions
+    slots:
+    - dataset__name
+    - dataset__source
+    - dataset__primary_key
+    - dataset__unique_keys
+    - dataset__description
+    - dataset__fields
+    - hasAiContext__ai_context
+    - hasCustomExtensions__custom_extensions
+    attributes:
+      name:
+        name: name
+        description: Unique identifier for the dataset within the semantic model
+        identifier: true
+      source:
+        name: source
+        description: Reference to the underlying physical table, view, or query
+        required: true
+      primary_key:
+        name: primary_key
+        description: Primary key columns that uniquely identify rows in this dataset
+        list_elements_ordered: true
+        multivalued: true
+      unique_keys:
+        name: unique_keys
+        description: Additional composite unique key definitions for this dataset
+        range: UniqueKeyDefinition
+        multivalued: true
+        inlined_as_list: true
+      description:
+        name: description
+        description: Human-readable description of the dataset
+      fields:
+        name: fields
+        description: Row-level attributes of this dataset, usable for grouping, filtering,
+          or metric expressions
+        range: Field
+        multivalued: true
+        inlined_as_list: true
+    class_uri: ossie_linkml:Dataset
+  UniqueKeyDefinition:
+    name: UniqueKeyDefinition
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/UniqueKeyDefinition
+    description: 'A single unique key definition: an ordered set of column names in
+      a dataset whose combined values are unique per row.'
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slots:
+    - uniqueKeyDefinition__columns
+    attributes:
+      columns:
+        name: columns
+        description: Ordered column names that make up this unique key
+        list_elements_ordered: true
+        required: true
+        multivalued: true
+    class_uri: ossie_linkml:UniqueKeyDefinition
+  Relationship:
+    name: Relationship
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/Relationship
+    description: A directional connection between two datasets, expressed as a foreign-key-style
+      mapping from the many-side dataset to the one-side dataset.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    mixins:
+    - HasAiContext
+    - HasCustomExtensions
+    slots:
+    - relationship__name
+    - relationship__from_dataset
+    - relationship__to_dataset
+    - relationship__from_columns
+    - relationship__to_columns
+    - hasAiContext__ai_context
+    - hasCustomExtensions__custom_extensions
+    attributes:
+      name:
+        name: name
+        description: Unique identifier for the relationship
+        identifier: true
+      from_dataset:
+        name: from_dataset
+        description: The logical dataset on the many side of the relationship. Corresponds
+          to the "from" field in the Ossie spec; renamed here because "from" is a
+          reserved word in generated Python.
+        range: Dataset
+        required: true
+      to_dataset:
+        name: to_dataset
+        description: The logical dataset on the one side of the relationship. Corresponds
+          to the "to" field in the Ossie spec.
+        range: Dataset
+        required: true
+      from_columns:
+        name: from_columns
+        description: Column names in the "from" dataset, in the same order as to_columns
+        list_elements_ordered: true
+        required: true
+        multivalued: true
+      to_columns:
+        name: to_columns
+        description: Column names in the "to" dataset, in the same order as from_columns
+        list_elements_ordered: true
+        required: true
+        multivalued: true
+    class_uri: ossie_linkml:Relationship
+  Field:
+    name: Field
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/Field
+    description: A row-level attribute of a dataset, usable for grouping, filtering,
+      or metric expressions.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    mixins:
+    - HasAiContext
+    - HasCustomExtensions
+    slots:
+    - field__name
+    - field__expression
+    - field__dimension
+    - field__label
+    - field__description
+    - field__datatype
+    - hasAiContext__ai_context
+    - hasCustomExtensions__custom_extensions
+    attributes:
+      name:
+        name: name
+        description: Unique identifier for the field within its dataset
+        required: true
+      expression:
+        name: expression
+        description: Expression definition, with one scalar expression per supported
+          dialect
+        range: Expression
+        required: true
+      dimension:
+        name: dimension
+        description: Dimension metadata for this field, such as its time-role marking
+        range: Dimension
+      label:
+        name: label
+        description: Label for categorization or display purposes
+      description:
+        name: description
+        description: Human-readable description of the field
+      datatype:
+        name: datatype
+        description: Logical data type of this field
+        range: OssieDataType
+    class_uri: ossie_linkml:Field
+  Dimension:
+    name: Dimension
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/Dimension
+    description: Dimension metadata attached to a field.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slots:
+    - dimension__is_time
+    attributes:
+      is_time:
+        name: is_time
+        description: Marks this field as having a temporal role for time-series analysis
+          or temporal filtering. Per the Ossie spec, this defaults to true when the
+          field's datatype is one of Date, Time, DateTime, or DateTimeTz, and false
+          otherwise.
+        range: boolean
+    class_uri: ossie_linkml:Dimension
+  Metric:
+    name: Metric
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/Metric
+    description: A quantitative measure representing a key business calculation, expressed
+      as an aggregate expression, optionally spanning multiple datasets.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    mixins:
+    - HasAiContext
+    - HasCustomExtensions
+    slots:
+    - metric__name
+    - metric__expression
+    - metric__description
+    - metric__datatype
+    - hasAiContext__ai_context
+    - hasCustomExtensions__custom_extensions
+    attributes:
+      name:
+        name: name
+        description: Unique identifier for the metric
+        identifier: true
+      expression:
+        name: expression
+        description: Expression definition, with one aggregate expression per supported
+          dialect
+        range: Expression
+        required: true
+      description:
+        name: description
+        description: Human-readable description of what the metric measures
+      datatype:
+        name: datatype
+        description: Logical data type of this metric
+        range: OssieDataType
+    class_uri: ossie_linkml:Metric
+  Expression:
+    name: Expression
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/Expression
+    description: A SQL/MDX-family expression, expressed once per supported dialect.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slots:
+    - expression__dialects
+    attributes:
+      dialects:
+        name: dialects
+        description: The dialect-specific renderings of this expression
+        range: DialectExpression
+        required: true
+        multivalued: true
+        inlined_as_list: true
+    class_uri: ossie_linkml:Expression
+  DialectExpression:
+    name: DialectExpression
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/DialectExpression
+    description: A single dialect-specific rendering of an expression.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slots:
+    - dialectExpression__dialect
+    - dialectExpression__expression
+    attributes:
+      dialect:
+        name: dialect
+        description: The SQL/expression dialect this rendering is written for
+        range: Dialect
+        required: true
+      expression:
+        name: expression
+        description: The scalar or aggregate expression text, in the syntax of the
+          given dialect
+        required: true
+    class_uri: ossie_linkml:DialectExpression
+  AiContext:
+    name: AiContext
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/AiContext
+    description: 'Structured metadata for AI tools: instructions, synonyms, and example
+      questions to support natural language understanding and query generation. The
+      Ossie spec also permits a bare string in place of this structured form; this
+      schema normalizes that shorthand onto the `instructions` field rather than modeling
+      ai_context as a polymorphic string-or-object range, since LinkML''s combination
+      of `range` and `any_of` does not round-trip cleanly through JSON Schema validation.'
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slots:
+    - aiContext__instructions
+    - aiContext__synonyms
+    - aiContext__examples
+    attributes:
+      instructions:
+        name: instructions
+        description: Free-text guidance for AI tools consuming this element
+      synonyms:
+        name: synonyms
+        description: Alternative names or phrasings an AI tool might encounter for
+          this element
+        multivalued: true
+      examples:
+        name: examples
+        description: Example natural-language questions relevant to this element
+        multivalued: true
+    class_uri: ossie_linkml:AiContext
+  CustomExtension:
+    name: CustomExtension
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/CustomExtension
+    description: A single vendor-specific extension attached to an element, per the
+      Ossie spec's vendor-neutral extensibility mechanism.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    slots:
+    - customExtension__vendor_name
+    - customExtension__data
+    attributes:
+      vendor_name:
+        name: vendor_name
+        description: Free-form string identifying the vendor or platform this extension
+          is for
+        required: true
+      data:
+        name: data
+        description: JSON string containing the vendor-specific data
+        required: true
+    class_uri: ossie_linkml:CustomExtension
+  HasAiContext:
+    name: HasAiContext
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/HasAiContext
+    description: Mixin for elements that may carry AI-context metadata.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    abstract: true
+    mixin: true
+    slots:
+    - hasAiContext__ai_context
+    attributes:
+      ai_context:
+        name: ai_context
+        description: Additional context for AI tools
+        range: AiContext
+    class_uri: ossie_linkml:HasAiContext
+  HasCustomExtensions:
+    name: HasCustomExtensions
+    definition_uri: https://w3id.org/linnasoft-dev/ossie-linkml/HasCustomExtensions
+    description: Mixin for elements that may carry vendor-specific custom extensions.
+    from_schema: https://w3id.org/linnasoft-dev/ossie-linkml
+    abstract: true
+    mixin: true
+    slots:
+    - hasCustomExtensions__custom_extensions
+    attributes:
+      custom_extensions:
+        name: custom_extensions
+        description: Vendor-specific attributes attached to this element
+        range: CustomExtension
+        multivalued: true
+        inlined_as_list: true
+    class_uri: ossie_linkml:HasCustomExtensions
+metamodel_version: 1.11.0
+source_file: ossie_linkml.yaml
+source_file_date: '2026-08-16T10:20:55'
+source_file_size: 10563
+generation_date: '2026-08-16T10:21:06'
+
