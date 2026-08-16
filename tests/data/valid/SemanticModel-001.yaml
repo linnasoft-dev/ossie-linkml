@@ -1,0 +1,80 @@
+name: retail_analytics
+description: Semantic model for a small retail analytics domain.
+ai_context:
+  instructions: Use this model to answer natural-language questions about orders and customers.
+  synonyms:
+    - retail model
+  examples:
+    - "What were total sales last month?"
+datasets:
+  - name: orders
+    source: analytics.orders
+    primary_key:
+      - order_id
+    description: One row per customer order.
+    fields:
+      - name: order_id
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: order_id
+        datatype: String
+      - name: order_date
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: order_date
+        datatype: Date
+        dimension:
+          is_time: true
+      - name: customer_id
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: customer_id
+        datatype: String
+      - name: amount
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: amount
+        datatype: Decimal
+  - name: customers
+    source: analytics.customers
+    primary_key:
+      - customer_id
+    description: One row per customer.
+    fields:
+      - name: customer_id
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: customer_id
+        datatype: String
+      - name: region
+        expression:
+          dialects:
+            - dialect: ANSI_SQL
+              expression: region
+        datatype: String
+relationships:
+  - name: orders_to_customers
+    from_dataset: orders
+    to_dataset: customers
+    from_columns:
+      - customer_id
+    to_columns:
+      - customer_id
+metrics:
+  - name: total_sales
+    description: Sum of order amounts.
+    datatype: Decimal
+    expression:
+      dialects:
+        - dialect: ANSI_SQL
+          expression: "SUM(orders.amount)"
+        - dialect: SNOWFLAKE
+          expression: "SUM(orders.amount)"
+custom_extensions:
+  - vendor_name: dbt
+    data: '{"model": "orders"}'

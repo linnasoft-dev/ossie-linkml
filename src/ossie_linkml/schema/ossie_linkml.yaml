@@ -1,0 +1,313 @@
+---
+id: https://w3id.org/linnasoft-dev/ossie-linkml
+name: ossie-linkml
+title: ossie-linkml
+description: |-
+  A LinkML metamodel for the Apache Ossie core metadata specification
+  (https://github.com/apache/ossie/blob/main/core-spec/spec.md): a
+  vendor-neutral format for describing semantic models (datasets,
+  relationships, fields and metrics) for BI and AI tools.
+license: Apache-2.0
+see_also:
+  - https://linnasoft-dev.github.io/ossie-linkml
+  - https://github.com/apache/ossie/blob/main/core-spec/spec.md
+
+prefixes:
+  ossie_linkml: https://w3id.org/linnasoft-dev/ossie-linkml/
+  linkml: https://w3id.org/linkml/
+default_prefix: ossie_linkml
+default_range: string
+
+imports:
+  - linkml:types
+
+classes:
+
+  SemanticModel:
+    tree_root: true
+    description: >-
+      The top-level container for a semantic model: a named collection of
+      datasets, the relationships between them, and the metrics defined
+      over them.
+    mixins:
+      - HasAiContext
+      - HasCustomExtensions
+    attributes:
+      name:
+        identifier: true
+        description: Unique identifier for the semantic model
+      description:
+        description: Human-readable description of the semantic model
+      datasets:
+        range: Dataset
+        multivalued: true
+        required: true
+        inlined_as_list: true
+        description: Collection of logical datasets that make up this semantic model
+      relationships:
+        range: Relationship
+        multivalued: true
+        inlined_as_list: true
+        description: Defines how the logical datasets in this semantic model are connected
+      metrics:
+        range: Metric
+        multivalued: true
+        inlined_as_list: true
+        description: Quantifiable measures defined as aggregate expressions over one or more datasets
+
+  Dataset:
+    description: >-
+      A logical entity (fact or dimension table) backed by a physical
+      table, view, or query.
+    mixins:
+      - HasAiContext
+      - HasCustomExtensions
+    attributes:
+      name:
+        identifier: true
+        description: Unique identifier for the dataset within the semantic model
+      source:
+        required: true
+        description: Reference to the underlying physical table, view, or query
+      primary_key:
+        multivalued: true
+        list_elements_ordered: true
+        description: Primary key columns that uniquely identify rows in this dataset
+      unique_keys:
+        range: UniqueKeyDefinition
+        multivalued: true
+        inlined_as_list: true
+        description: Additional composite unique key definitions for this dataset
+      description:
+        description: Human-readable description of the dataset
+      fields:
+        range: Field
+        multivalued: true
+        inlined_as_list: true
+        description: Row-level attributes of this dataset, usable for grouping, filtering, or metric expressions
+
+  UniqueKeyDefinition:
+    description: >-
+      A single unique key definition: an ordered set of column names in a
+      dataset whose combined values are unique per row.
+    attributes:
+      columns:
+        multivalued: true
+        required: true
+        list_elements_ordered: true
+        description: Ordered column names that make up this unique key
+
+  Relationship:
+    description: >-
+      A directional connection between two datasets, expressed as a
+      foreign-key-style mapping from the many-side dataset to the one-side
+      dataset.
+    mixins:
+      - HasAiContext
+      - HasCustomExtensions
+    attributes:
+      name:
+        identifier: true
+        description: Unique identifier for the relationship
+      from_dataset:
+        range: Dataset
+        required: true
+        description: >-
+          The logical dataset on the many side of the relationship.
+          Corresponds to the "from" field in the Ossie spec; renamed here
+          because "from" is a reserved word in generated Python.
+      to_dataset:
+        range: Dataset
+        required: true
+        description: >-
+          The logical dataset on the one side of the relationship.
+          Corresponds to the "to" field in the Ossie spec.
+      from_columns:
+        multivalued: true
+        required: true
+        list_elements_ordered: true
+        description: Column names in the "from" dataset, in the same order as to_columns
+      to_columns:
+        multivalued: true
+        required: true
+        list_elements_ordered: true
+        description: Column names in the "to" dataset, in the same order as from_columns
+
+  Field:
+    description: >-
+      A row-level attribute of a dataset, usable for grouping, filtering,
+      or metric expressions.
+    mixins:
+      - HasAiContext
+      - HasCustomExtensions
+    attributes:
+      name:
+        required: true
+        description: Unique identifier for the field within its dataset
+      expression:
+        range: Expression
+        required: true
+        description: Expression definition, with one scalar expression per supported dialect
+      dimension:
+        range: Dimension
+        description: Dimension metadata for this field, such as its time-role marking
+      label:
+        description: Label for categorization or display purposes
+      description:
+        description: Human-readable description of the field
+      datatype:
+        range: OssieDataType
+        description: Logical data type of this field
+
+  Dimension:
+    description: Dimension metadata attached to a field.
+    attributes:
+      is_time:
+        range: boolean
+        description: >-
+          Marks this field as having a temporal role for time-series
+          analysis or temporal filtering. Per the Ossie spec, this
+          defaults to true when the field's datatype is one of Date,
+          Time, DateTime, or DateTimeTz, and false otherwise.
+
+  Metric:
+    description: >-
+      A quantitative measure representing a key business calculation,
+      expressed as an aggregate expression, optionally spanning multiple
+      datasets.
+    mixins:
+      - HasAiContext
+      - HasCustomExtensions
+    attributes:
+      name:
+        identifier: true
+        description: Unique identifier for the metric
+      expression:
+        range: Expression
+        required: true
+        description: Expression definition, with one aggregate expression per supported dialect
+      description:
+        description: Human-readable description of what the metric measures
+      datatype:
+        range: OssieDataType
+        description: Logical data type of this metric
+
+  Expression:
+    description: >-
+      A SQL/MDX-family expression, expressed once per supported dialect.
+    attributes:
+      dialects:
+        range: DialectExpression
+        multivalued: true
+        required: true
+        inlined_as_list: true
+        description: The dialect-specific renderings of this expression
+
+  DialectExpression:
+    description: A single dialect-specific rendering of an expression.
+    attributes:
+      dialect:
+        range: Dialect
+        required: true
+        description: The SQL/expression dialect this rendering is written for
+      expression:
+        required: true
+        description: The scalar or aggregate expression text, in the syntax of the given dialect
+
+  AiContext:
+    description: >-
+      Structured metadata for AI tools: instructions, synonyms, and
+      example questions to support natural language understanding and
+      query generation. The Ossie spec also permits a bare string in
+      place of this structured form; this schema normalizes that
+      shorthand onto the `instructions` field rather than modeling
+      ai_context as a polymorphic string-or-object range, since LinkML's
+      combination of `range` and `any_of` does not round-trip cleanly
+      through JSON Schema validation.
+    attributes:
+      instructions:
+        description: Free-text guidance for AI tools consuming this element
+      synonyms:
+        multivalued: true
+        description: Alternative names or phrasings an AI tool might encounter for this element
+      examples:
+        multivalued: true
+        description: Example natural-language questions relevant to this element
+
+  CustomExtension:
+    description: >-
+      A single vendor-specific extension attached to an element, per the
+      Ossie spec's vendor-neutral extensibility mechanism.
+    attributes:
+      vendor_name:
+        required: true
+        description: Free-form string identifying the vendor or platform this extension is for
+      data:
+        required: true
+        description: JSON string containing the vendor-specific data
+
+  HasAiContext:
+    mixin: true
+    abstract: true
+    description: >-
+      Mixin for elements that may carry AI-context metadata.
+    attributes:
+      ai_context:
+        range: AiContext
+        description: Additional context for AI tools
+
+  HasCustomExtensions:
+    mixin: true
+    abstract: true
+    description: Mixin for elements that may carry vendor-specific custom extensions.
+    attributes:
+      custom_extensions:
+        range: CustomExtension
+        multivalued: true
+        inlined_as_list: true
+        description: Vendor-specific attributes attached to this element
+
+enums:
+  Dialect:
+    description: A SQL or expression-language dialect supported for expressions and metrics.
+    permissible_values:
+      ANSI_SQL:
+        description: Standard ANSI SQL
+      SNOWFLAKE:
+        description: Snowflake SQL dialect
+      MDX:
+        description: Multidimensional Expressions
+      TABLEAU:
+        description: Tableau calculation language
+      DATABRICKS:
+        description: Databricks SQL dialect
+      MAQL:
+        description: GoodData's Multi-Attribute Query Language
+      BIGQUERY:
+        description: Google BigQuery SQL dialect
+
+  OssieDataType:
+    description: >-
+      The logical data types recognized by the Ossie spec for fields and
+      metrics.
+    permissible_values:
+      String:
+        description: A character string
+      Integer:
+        description: A whole number
+      Decimal:
+        description: A fixed-point decimal number
+      Float:
+        description: A floating-point number
+      Boolean:
+        description: A true/false value
+      Date:
+        description: A calendar date, without a time component
+      Time:
+        description: A time of day, without a date component
+      DateTime:
+        description: A combined date and time, without timezone information
+      DateTimeTz:
+        description: A combined date and time, with timezone information
+      Opaque:
+        description: An unknown or vendor-specific type

@@ -1,0 +1,2 @@
+name: empty_model
+description: Invalid because the required "datasets" field is missing entirely.
